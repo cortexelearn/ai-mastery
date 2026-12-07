@@ -4,7 +4,7 @@ Deploy to: https://cortexelearn.github.io/ai-mastery/  (repo name: ai-mastery)
 
 This version adds an "All Courses" back link in the sidebar (href="../") so the
 PWA can return to the landing page — fixes the standalone dead-end.
-Includes the exam phase-normalization fix. Cache: cortexedge-ai-mastery-v4.
+Includes the exam phase-normalization fix. Cache: cortexedge-ai-mastery-v15.
 
 ## Deploy / redeploy
 1. Repo named exactly: ai-mastery

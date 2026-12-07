@@ -75,6 +75,66 @@
     }
     .lesson-table tr:last-child td { border-bottom: none; }
   </style>
+<style>
+:root{--ce-teal:#007260;--ce-dark:#102b2c;--ce-ink:#112c2c;--ce-muted:#465e59;--ce-mint:#c4f4de;--ce-line:#d8e4df;--ce-paper:#f5f8f4}
+body,#root{background:var(--ce-paper)!important;color:var(--ce-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.ce-main{background:var(--ce-paper)!important;color:var(--ce-ink)!important;scroll-padding-top:68px}
+.ce-course-nav{background:var(--ce-dark)!important}
+.ce-course-nav [aria-current=page]{border-left-color:#9aefd2!important;background:#22504a!important;color:white!important}
+.ce-course-nav [role=button]:not([aria-current]):not([aria-disabled=true]){color:#d9eeea!important}
+.ce-course-nav [role=progressbar]>div{background:#9aefd2!important}
+.ce-top{border-bottom:1px solid var(--ce-line);background:#fff;padding:9px clamp(14px,4vw,34px);display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.025em}
+.ce-mark{display:inline-block;width:30px;aspect-ratio:320/230;flex:none;background:var(--ce-teal);-webkit-mask:var(--ce-brand-mark) center/contain no-repeat;mask:var(--ce-brand-mark) center/contain no-repeat}
+.ce-lesson{padding:clamp(14px,4vw,50px)!important;margin:auto;min-width:0}
+.ce-hero{padding:clamp(18px,4vw,38px);background:radial-gradient(ellipse at 95% 0%,#25564d,var(--ce-dark) 65%);color:#f5fbf7;border-radius:14px;margin-bottom:18px}
+.ce-hero h1{font-size:clamp(26px,4.4vw,46px)!important;color:#f5fbf7!important;margin:8px 0 9px;line-height:1.08!important;font-weight:800!important;letter-spacing:-.046em!important}
+.ce-hero p{color:#d0e5df!important;font-style:normal!important;line-height:1.55;margin:0;max-width:65ch}
+.ce-meta{display:flex;flex-wrap:wrap;gap:7px 10px;color:#a8f2d8;font-weight:750;font-size:12px;letter-spacing:.04em}
+.ce-meta span+span::before{content:"·";margin-right:10px}
+.ce-reading{min-width:0;background:#fff;padding:clamp(13px,3.1vw,30px);border:1px solid var(--ce-line);border-radius:14px}
+.ce-reading p,.ce-reading ul,.ce-reading ol{line-height:1.68}
+.ce-reading>p,.ce-reading>ul,.ce-reading>ol{color:#263f3b!important;max-width:74ch}
+.ce-reading>h3{color:var(--ce-ink)!important}
+.ce-reading>h3>span:first-child{background:var(--ce-teal)!important}
+.ce-reading th{overflow-wrap:anywhere;white-space:normal;color:#005e50!important;background:#e9f4ee}
+.ce-reading .lesson-table-wrap{border:1px solid var(--ce-line);border-radius:8px;max-width:100%}
+.ce-visual{margin:16px 0 25px;background:#f1f8f4;border:1px solid #d0e5dc;border-radius:12px;padding:clamp(13px,2.2vw,21px);min-width:0}
+.ce-visual .ce-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:#006653;text-transform:uppercase;margin:0 0 3px}
+.ce-visual h2{font-size:clamp(18px,2.45vw,24px);font-weight:780;letter-spacing:-.025em;margin:0 0 9px;line-height:1.25}
+.ce-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0}
+.ce-steps li{background:#fff;border:1px solid var(--ce-line);border-radius:8px;padding:10px;color:var(--ce-muted);font-size:14px;line-height:1.45;position:relative;overflow-wrap:anywhere}
+.ce-steps li:not(:last-child)::after{content:"→";font-weight:800;color:#007260;position:absolute;left:calc(100% + 1px);top:40%}
+.ce-steps strong{color:var(--ce-ink);display:block;margin-bottom:3px}
+.ce-visual figcaption{border-left:3px solid var(--ce-teal);padding:5px 9px;margin-top:12px;color:#294541;font-size:14px;line-height:1.5}
+.ce-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px}
+.ce-footer button{font:700 14px/1.25 system-ui;min-height:44px;padding:10px 14px;border-radius:8px;border:1px solid #a8c7ba;background:#fff;color:#005b4d}
+.ce-footer button:last-child{background:#006653;color:white;border-color:#006653}
+.ce-start h1{color:var(--ce-ink)!important;font-weight:800!important;letter-spacing:-.04em!important}
+.ce-start h1 span{color:var(--ce-teal)!important}
+.ce-ramp{display:block;width:100%;max-width:470px;height:auto}
+.ce-chart-data summary{font-weight:700;color:#005b4d;cursor:pointer;padding:5px 0}
+.ce-chart-data table{width:100%;margin-top:6px;border-collapse:collapse;font-size:13px}
+.ce-chart-data th,.ce-chart-data td{padding:6px;border-bottom:1px solid var(--ce-line);text-align:left}
+.ce-main :focus-visible,.ce-course-nav :focus-visible{outline:3px solid #36aa91!important;outline-offset:3px}
+@media(max-width:700px){.ce-steps{grid-template-columns:1fr;gap:12px}.ce-steps li:not(:last-child)::after{content:"↓";top:100%;left:11px;line-height:12px}.ce-lesson.course-content{padding:13px 12px 70px!important}}
+.ce-main,.ce-course-nav,.ce-lesson{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.ce-nav-brand{display:flex;align-items:center;gap:9px;margin-top:14px;padding:9px 10px;border:1px solid #366259;border-radius:7px;color:#edf9f5;font-size:13px;font-weight:700}
+.ce-nav-brand .ce-mark{background:#9aefd2;width:24px}
+.ce-video{margin:16px 0 22px;border:1px solid var(--ce-line);border-radius:8px;padding:9px 12px;color:#17443c;background:#f7faf8}
+.ce-video summary{cursor:pointer;font-size:14px;font-weight:700}
+.ce-video[open] summary{margin-bottom:8px}
+.ce-course-nav div[style*="255, 255, 255, 0.22"],.ce-course-nav div[style*="255, 255, 255, 0.26"],.ce-course-nav div[style*="255, 255, 255, 0.32"]{color:#b8d5cc!important}
+.ce-options{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ce-options li{padding:11px 10px;background:#fff;border:1px solid var(--ce-line);border-top:3px solid #2f8b77;border-radius:7px;color:var(--ce-muted);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.ce-options strong{display:block;margin-bottom:4px;color:var(--ce-ink)}
+@media(max-width:700px){.ce-options{grid-template-columns:1fr}.ce-options li{border-top-width:1px;border-left:3px solid #2f8b77}}
+
+:root{--ce-brand-mark:url("data:image/png;base64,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")}
+</style>
+
+<style id="cortex-learning-media-css">
+.cemedia{background:#f4faf7;border:1px solid #c9e0d6;border-radius:12px;margin:18px 0;padding:15px;min-width:0;color:#143e35}.cemedia h2{margin:0 0 6px;font-size:18px;color:#143e35}.cemedia p{margin:6px 0;line-height:1.5}.cemedia a{color:#005e4e;overflow-wrap:anywhere;font-weight:700;text-decoration:underline}.cemedia small{display:block;color:#405d56;line-height:1.45}.cemedia details{margin-top:9px}.cemedia summary{cursor:pointer;font-weight:700}.cemedia summary:focus-visible,.cemedia a:focus-visible{outline:2px solid #007260;outline-offset:3px}
+</style>
 </head>
 <body>
   <div id="root">
@@ -235,9 +295,9 @@ const AI_LESSONS = [
     { type: "p", text: "New AI models launch constantly. Rather than chasing every announcement, you need a stable decision framework. The landscape breaks into three tiers: frontier cloud models, open-source models you can run locally, and specialized models built for specific tasks." },
     { type: "h3", text: "Frontier Cloud Models" },
     { type: "grid", items: [
-      { title: "Claude (Anthropic)", text: "Haiku (fast/cheap), Sonnet (balanced), Opus (most capable). Exceptional at long documents, careful reasoning, and complex instructions. Strong safety design — well suited to regulated industries. Best for: document analysis, technical writing, compliance work." },
-      { title: "GPT (OpenAI)", text: "As of late 2026 the current family is GPT-6, from a flagship model down to fast, efficient ones, with reasoning offered as a mode rather than a separate model line. Names change often — check OpenAI's model list. Highly capable and multimodal (text + images). Massive developer ecosystem and integrations. OpenAI models are one of several model families available in GitHub Copilot, which is multi-model (OpenAI, Anthropic, Google and others). Best for: code generation, general tasks, and analyzing images of parts or drawings." },
-      { title: "Gemini (Google)", text: "Very large context windows (up to ~1M tokens on long-context models). Deep Google Workspace integration. Best for: very long document analysis, organizations already using Google ecosystem. Note: Gemini 1.5 Pro was retired in 2025 — pick from Google's current model list." },
+      { title: "Claude (Anthropic)", text: "Haiku, Sonnet and Opus represent different speed and capability tiers. Check the model ID and availability on your platform. Test the smallest model that can reliably extract and cite evidence from an approved sample. A model name is not approval to handle regulated data." },
+      { title: "GPT (OpenAI)", text: "Compare the current OpenAI API model IDs for context, supported inputs, reasoning controls, latency and price. Confirm what your endpoint and plan actually expose. For a code task or image review, measure whether outputs meet the same acceptance criteria instead of assuming the newest model wins. Use synthetic samples, not customer drawings." },
+      { title: "Gemini (Google)", text: "Check the current Gemini model catalog for stable versus preview status, context limits, and supported inputs for the exact model ID. On long documents, test whether the answer points to the right section and flags missing evidence. A large context window alone does not guarantee correct retrieval." },
       { title: "Smaller Models (e.g. Claude Haiku, OpenAI's efficient GPT tier)", text: "Smaller, faster, much cheaper versions of flagship models. For routine tasks they often deliver much of the capability at a fraction of the cost. Best for: high-volume tasks like summarizing many reports, classification, and data extraction." },
     ]},
     { type: "h3", text: "Open-Source and Local Models" },
@@ -256,11 +316,11 @@ const AI_LESSONS = [
           ["Does the job need frontier-scale capability?", "Long documents, hard drafting, or tool use may justify the cost.", "Short, repetitive tasks often run well on a smaller model."],
           ["Who runs it six months from now?", "A contracted API with a named owner and a bill you can explain.", "You own the box, the updates, the logs, and who can reach them."]
       ] },
-    { type: "callout", variant: "warning", label: "The ITAR Decision Rule", text: "If data might be ITAR-controlled or CUI — get your export control officer's decision before using any AI tool. An approved local model is often the most defensible option, but local does not mean automatically compliant. If data is confidential but not legally controlled — consider a private enterprise cloud API with a Data Processing Agreement. If data is non-sensitive — any cloud API is acceptable. When in doubt, do not send it to any AI tool until it has been classified. We cover this in detail in Phase 4." },
-    { type: "callout", variant: "success", label: "Quick Decision Guide", text: "Sensitive/ITAR data  →  Approved local model (Ollama + Llama or Mistral), only after export-control sign-off\nLong document analysis (100+ pages)  →  Claude Sonnet or Gemini\nCode generation  →  Claude Sonnet or OpenAI's current GPT model\nHigh-volume, cost-sensitive tasks  →  Claude Haiku or OpenAI's efficient GPT tier\nMaximum reasoning capability  →  The top tier from a frontier vendor (e.g. Claude Opus, or OpenAI's flagship GPT with reasoning enabled)\nOffline or air-gapped environment  →  Ollama + Llama 3.2" },
+    { type: "callout", variant: "warning", label: "The ITAR Decision Rule", text: "Before using any AI tool, follow your organization’s data classification and service approval process. If content may be export-controlled, CUI, licensed or otherwise restricted, stop and ask the responsible owner which specific environment is authorized. For this exercise, use only public or synthetic data." },
+    { type: "callout", variant: "success", label: "Quick Decision Guide", text: "Pick one synthetic task and set a pass criterion before testing. Run the same input and grading rubric on a smaller baseline and one alternative. Record the exact model ID, test date, evidence accuracy, latency and estimated cost per successful result. If the baseline already meets the bar, keep it." },
   ],
   quizzes: [
-    { question: "Which statement best describes the current AI model landscape (2025-2026)?",
+    { question: "Which rule is most reliable when choosing a model for an engineering task?",
       options: [
         "Different models excel at different tasks — picking the right one for your specific need matters",
         "GPT-4 is the universal best choice for essentially every aerospace use case",
@@ -268,7 +328,7 @@ const AI_LESSONS = [
         "All frontier LLMs from major providers produce essentially equivalent outputs"
       ],
       correct: 0,
-      explanation: "The landscape has matured into specialization. Claude tends to excel at writing and reasoning, GPT models at general tasks, tool use, and image understanding, Gemini at very long documents, and local models at privacy-sensitive tasks. Choosing the right model for the task — not just defaulting to one — is now an important skill." },
+      explanation: "Compare exact model IDs using the same approved input, acceptance criteria and cost envelope. A provider name, a benchmark rank or a larger context limit does not tell you whether your task will pass." },
     { question: "What's the main advantage of running an LLM locally (like via Ollama)?",
       options: [
         "Local models always produce higher quality outputs than cloud-based commercial models",
@@ -1028,6 +1088,22 @@ function ConceptGrid({ items, isComfortable }) {
   );
 }
 
+const COURSE_MEDIA_REVIEW = [{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"","label":"Topic reference","watch":"https://www.youtube.com/watch?v=osKyvYJ3PRM","title":"Everything You Need To Know About Large Language Models (LLMs)","channel":"Matthew Berman","date":"2024-03-07","id":"osKyvYJ3PRM"},{"focus":"Use the clip as a supplement to the written lesson and its checks.","primary":"https://www.3blue1brown.com/lessons/gpt/","label":"Creator’s illustrated walkthrough","watch":"https://www.youtube.com/watch?v=wjZofJX0v4M","title":"Transformers, the tech behind LLMs | Deep Learning Chapter 5","channel":"3Blue1Brown","date":"2024-04-01","id":"wjZofJX0v4M"},{"focus":"Use the catalogs to choose two exact model IDs for the same synthetic task. Record the date and compare results against one rubric.","primary":"","label":"One provider’s living model catalog; compare at least one other current catalog","watch":"","title":"","channel":"","date":"","id":"","links":[["Anthropic model catalog","https://platform.claude.com/docs/en/models/overview"],["OpenAI API model catalog","https://developers.openai.com/api/docs/models"],["Google Gemini API model catalog","https://ai.google.dev/gemini-api/docs/models"]]},{"focus":"Use this focused source alongside the lesson rather than relying on the previous video.","primary":"https://code.visualstudio.com/docs/python/python-tutorial","label":"Topic reference","watch":"","title":"","channel":"","date":"","id":""},{"focus":"Use this focused source alongside the lesson rather than relying on the previous video.","primary":"https://platform.claude.com/docs/en/claude_api_primer","label":"Topic reference","watch":"","title":"","channel":"","date":"","id":""},{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"","label":"Topic reference","watch":"https://www.youtube.com/watch?v=G2B0YWuJUgI","title":"The prompting playbook","channel":"Claude","date":"2026-05-22","id":"G2B0YWuJUgI"},{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"","label":"Topic reference","watch":"https://www.youtube.com/watch?v=V1lksJ2lyTI","title":"13 Build a Tiny RAG Pipeline in Python","channel":"EasyHarshMods","date":"2026-06-07","id":"V1lksJ2lyTI"},{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"https://docs.streamlit.io/get-started","label":"Topic reference","watch":"https://www.youtube.com/watch?v=pAPEP0j73QE","title":"25+ Streamlit PRO Tips from a Co-founder Dashboard App","channel":"Fanilo Andrianasolo","date":"2026-02-26","id":"pAPEP0j73QE"},{"focus":"Use the clip as a supplement to the written lesson and its checks.","primary":"https://www.anthropic.com/research/building-effective-agents","label":"Topic reference","watch":"https://www.youtube.com/watch?v=D7_ipDqhtwk","title":"How We Build Effective Agents: Barry Zhang, Anthropic","channel":"AI Engineer","date":"2025-04-04","id":"D7_ipDqhtwk"},{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"https://www.anthropic.com/research/writing-tools-for-agents","label":"Topic reference","watch":"https://www.youtube.com/watch?v=_HqK7GzrYMo","title":"Building with Claude API - Part 10 - Tool Use - Function and Schema","channel":"Maria Panneer Rajan","date":"2026-06-05","id":"_HqK7GzrYMo"},{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"","label":"Topic reference","watch":"https://www.youtube.com/watch?v=sWH0T4Zez6I","title":"Multi Agent Systems Explained: How AI Agents & LLMs Work Together","channel":"IBM Technology","date":"2025-12-15","id":"sWH0T4Zez6I"},{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"","label":"Topic reference","watch":"https://www.youtube.com/watch?v=eggdmbRh7c0","title":"How AI is Changing Manufacturing","channel":"Future in the Making","date":"2025-12-06","id":"eggdmbRh7c0"},{"focus":"Use this focused source alongside the lesson rather than relying on the previous video.","primary":"https://www.pmddtc.state.gov/deccs?id=ddtc_public_portal_itar_landing&tab-itar=","label":"Topic reference","watch":"","title":"","channel":"","date":"","id":""},{"focus":"As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.","primary":"","label":"Topic reference","watch":"https://www.youtube.com/watch?v=MIMUanvjE0s","title":"AI Value at Scale with ZF Group | SAP Sapphire Madrid 2026","channel":"SAP","date":"2026-05-22","id":"MIMUanvjE0s"}];
+
+function CourseMediaReview({index}) {
+ const media = COURSE_MEDIA_REVIEW[index];
+ const [loadPlayer,setLoadPlayer] = React.useState(false);
+ if (!media) return null;
+ return <section className="cemedia" data-media-lesson={index+1} aria-label="Lesson media and references">
+   <h2>Lesson media and references</h2>
+   <p>{media.focus}</p>
+   {media.links && <ul>{media.links.map(([label,url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>}
+   {media.primary && <p><a href={media.primary} target="_blank" rel="noopener noreferrer">{media.label}</a></p>}
+   {media.watch && <p><a href={media.watch} target="_blank" rel="noopener noreferrer">Optional: {media.title || "Watch on YouTube"}</a>
+      <small>{[media.channel,media.date].filter(Boolean).join(" · ")}</small></p>}
+   {media.id && <details onToggle={e=>setLoadPlayer(e.currentTarget.open)}><summary>Show video player</summary>{loadPlayer && <VideoEmbed video={{id:media.id,title:media.title}} />}</details>}
+ </section>;
+}
 function VideoEmbed({ video }) {
   const [expanded, setExpanded] = useState(false);
   const [useEmbed, setUseEmbed]  = useState(false);
@@ -1236,10 +1312,10 @@ function QuizSet({ quizzes }) {
 
   return (
     <div style={{ margin: "32px 0" }}>
-      <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "#c84b11", marginBottom: 16, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+      <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "#006653", marginBottom: 16, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <span>Knowledge Check</span>
-        <span style={{ color: "#c8bfaa" }}>—</span>
-        <span style={{ color: "#716556" }}>{shuffled.length} questions</span>
+        <span style={{ color: "#b7d2c6" }}>—</span>
+        <span style={{ color: "#465e59" }}>{shuffled.length} questions</span>
         {allAnswered && (
           <span style={{ marginLeft: "auto", fontWeight: 700, color: score === shuffled.length ? "#1a6b3c" : score >= Math.ceil(shuffled.length * 0.7) ? "#7a6000" : "#8b2020" }}>
             Score: {score}/{shuffled.length}
@@ -1251,14 +1327,14 @@ function QuizSet({ quizzes }) {
         const chosen = answers[qi];
         const isAnswered = answered(qi);
         return (
-          <div key={qi} style={{ background: "#ede7d6", border: "1px solid #c8bfaa", borderRadius: 12, padding: 20, marginBottom: 16 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, lineHeight: 1.5, color: "#1a1208" }}>
-              <span style={{ fontFamily: "monospace", fontSize: 11, color: "#716556", marginRight: 8 }}>Q{qi + 1}.</span>
+          <div key={qi} style={{ background: "#edf6f1", border: "1px solid #b7d2c6", borderRadius: 12, padding: 20, marginBottom: 16 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, lineHeight: 1.5, color: "#102b2c" }}>
+              <span style={{ fontFamily: "monospace", fontSize: 11, color: "#465e59", marginRight: 8 }}>Q{qi + 1}.</span>
               {renderInline(quiz.question)}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {quiz.options.map((opt, oi) => {
-                let bg = "#f5f0e8", border = "#c8bfaa", color = "#1a1208";
+                let bg = "#fbfdfc", border = "#b7d2c6", color = "#102b2c";
                 if (isAnswered) {
                   if (oi === quiz.correct) { bg = "rgba(26,107,60,0.1)"; border = "#1a6b3c"; color = "#14522e"; }
                   else if (oi === chosen) { bg = "rgba(192,57,43,0.08)"; border = "#c0392b"; color = "#7a1f10"; }
@@ -1309,23 +1385,23 @@ const AI_FINAL_EXAM = [
     "phase": 1,
     "question": "What is the primary role of the 'context window' in an LLM?",
     "options": [
-      "The hard limit on how many tokens the model can process in one conversation",
       "The total amount of RAM the model uses at runtime on the host server",
+      "The hard limit on how many tokens the model can process in one conversation",
       "The portion of the user interface where prompts and responses are displayed",
       "The time window during which API authentication tokens remain valid"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 1,
     "question": "Why can the same prompt produce different outputs when sent to an LLM multiple times?",
     "options": [
-      "LLMs sample from a probability distribution rather than picking one deterministic answer",
+      "LLMs introduce variation deliberately to discourage prompt-injection attacks",
       "LLMs update their weights after every response based on user feedback",
       "LLMs share recent responses across users to improve answer quality over time",
-      "LLMs introduce variation deliberately to discourage prompt-injection attacks"
+      "LLMs sample from a probability distribution rather than picking one deterministic answer"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 1,
@@ -1342,45 +1418,45 @@ const AI_FINAL_EXAM = [
     "phase": 1,
     "question": "Which statement about the current LLM landscape is most accurate?",
     "options": [
-      "Different models have different strengths — picking the right one for the task matters",
+      "Open-source models have surpassed commercial models across all benchmarks",
       "GPT-4 is universally superior to every other model for every type of task",
       "All frontier LLMs produce essentially identical outputs across all use cases",
-      "Open-source models have surpassed commercial models across all benchmarks"
+      "Different models have different strengths — picking the right one for the task matters"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 1,
     "question": "What does 'hallucination' mean in the context of LLMs?",
     "options": [
-      "The model generating fluent-sounding but factually incorrect or fabricated information",
       "The model crashing partway through generating a response due to a memory error",
+      "The model generating fluent-sounding but factually incorrect or fabricated information",
       "The model producing outputs in a language different from the one the user prompted in",
       "The model adding visual descriptions or imagery to what should be a text-only response"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 1,
     "question": "What's the practical reason to learn about LLMs as an engineer rather than just using them?",
     "options": [
-      "Understanding capabilities and limits lets you choose the right tool and verify outputs intelligently",
-      "Major employers now require LLM coursework as a prerequisite for engineering hiring",
       "The underlying mathematics is necessary for productive day-to-day use of any AI tool",
+      "Major employers now require LLM coursework as a prerequisite for engineering hiring",
+      "Understanding capabilities and limits lets you choose the right tool and verify outputs intelligently",
       "Engineers must hand-tune model weights to get useful outputs for technical work"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 1,
     "question": "Why is treating AI as 'augmentation' rather than 'replacement' the more useful framing?",
     "options": [
-      "Augmentation matches real capability today and matches how regulators expect AI to be used",
-      "Replacement is technically feasible but currently blocked by intellectual property issues",
       "Augmentation is the marketing term major vendors prefer for legal and PR reasons",
+      "Replacement is technically feasible but currently blocked by intellectual property issues",
+      "Augmentation matches real capability today and matches how regulators expect AI to be used",
       "Replacement requires model sizes that current hardware cannot economically support"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 2,
@@ -1397,56 +1473,56 @@ const AI_FINAL_EXAM = [
     "phase": 2,
     "question": "What does RAG (Retrieval-Augmented Generation) actually do?",
     "options": [
-      "Retrieves relevant documents and provides them as context so the LLM can reference your specific content",
-      "Eliminates LLM hallucination by replacing generated text with verified document quotes",
       "Compresses long documents into smaller summaries to fit within the model's context window",
+      "Eliminates LLM hallucination by replacing generated text with verified document quotes",
+      "Retrieves relevant documents and provides them as context so the LLM can reference your specific content",
       "Re-trains the LLM on your documents so it can answer questions about them in the future"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 1,
     "question": "Why is storing API keys in environment variables (not in code) considered standard practice?",
     "options": [
-      "Code is frequently shared, committed to git, or sent to colleagues — keys in source files inevitably leak",
-      "Environment variables make API calls faster than hardcoded credentials by avoiding string parsing",
       "API providers technically require environment variables and reject hardcoded keys at the request level",
+      "Environment variables make API calls faster than hardcoded credentials by avoiding string parsing",
+      "Code is frequently shared, committed to git, or sent to colleagues — keys in source files inevitably leak",
       "Environment variables provide hardware-level encryption that source files cannot match"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 2,
     "question": "When does 'few-shot prompting' (providing examples) help most?",
     "options": [
-      "When you want output in a specific format that's hard to describe but easy to demonstrate with examples",
       "When the task requires the model to invent capabilities not present in its training data",
+      "When you want output in a specific format that's hard to describe but easy to demonstrate with examples",
       "When working with smaller models that cannot follow direct instructions reliably",
       "When you need to keep cost low by reducing the total number of tokens in the prompt"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 2,
     "question": "What's the purpose of 'chunking' in a RAG pipeline?",
     "options": [
-      "Splitting documents into right-sized pieces — small enough for relevance, large enough for context",
       "Encrypting document segments individually before storing them in a vector database",
+      "Splitting documents into right-sized pieces — small enough for relevance, large enough for context",
       "Converting PDF files into structured JSON for compatibility with embedding APIs",
       "Compressing documents to reduce storage costs in the vector database"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 2,
     "question": "What's the most practical reason to use Docker for an internal AI tool?",
     "options": [
-      "It packages the app with its exact dependencies so it runs the same on any machine",
-      "Docker is required by major LLM API providers for production deployments",
       "Docker compiles Python to native machine code for significantly faster execution",
+      "Docker is required by major LLM API providers for production deployments",
+      "It packages the app with its exact dependencies so it runs the same on any machine",
       "Docker provides built-in encryption of model weights and inference traffic"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 3,
@@ -1463,34 +1539,34 @@ const AI_FINAL_EXAM = [
     "phase": 3,
     "question": "What's the role of 'tools' in an agent system?",
     "options": [
-      "They let the agent perform actions beyond text generation — search, compute, query, send",
+      "Tools replace the LLM's reasoning with deterministic logic to eliminate hallucination",
       "Tools dramatically reduce the cost per query by offloading work from the language model",
       "Tools are mandated by major API providers for any application classified as an agent",
-      "Tools replace the LLM's reasoning with deterministic logic to eliminate hallucination"
+      "They let the agent perform actions beyond text generation — search, compute, query, send"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 3,
     "question": "Why do production agents need an 'iteration limit'?",
     "options": [
-      "Without limits, agents can loop indefinitely when stuck — burning tokens and time",
+      "Iteration limits compress the agent's context window to fit larger documents",
       "Iteration limits are a Python language feature that prevents stack overflow in for-loops",
       "API providers enforce iteration limits at the platform level for all agent requests",
-      "Iteration limits compress the agent's context window to fit larger documents"
+      "Without limits, agents can loop indefinitely when stuck — burning tokens and time"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 3,
     "question": "How does an agent decide which tool to call for a given request?",
     "options": [
-      "The LLM reads tool descriptions in the prompt and selects based on the user's request",
+      "A separate classifier model is trained specifically to route requests to appropriate tools",
       "Developers write a hardcoded decision tree that maps user requests to specific tools",
       "Agents call all available tools in parallel and pick the best result after the fact",
-      "A separate classifier model is trained specifically to route requests to appropriate tools"
+      "The LLM reads tool descriptions in the prompt and selects based on the user's request"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 3,
@@ -1518,78 +1594,78 @@ const AI_FINAL_EXAM = [
     "phase": 3,
     "question": "What's a common pattern for coordinating multiple agents?",
     "options": [
-      "An orchestrator agent that dispatches subtasks to specialists and integrates results",
+      "Each agent rewrites the whole final output on its own, and the longest version is kept",
       "All agents running fully in parallel with no coordination layer between them",
       "A round-robin scheduler that gives each agent equal time on every task",
-      "Each agent rewrites the whole final output on its own, and the longest version is kept"
+      "An orchestrator agent that dispatches subtasks to specialists and integrates results"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 4,
     "question": "Which AI use case in aerospace has the strongest near-term ROI and lowest regulatory risk?",
     "options": [
-      "Internal productivity — document Q&A, technical drafting, knowledge search across engineering content",
-      "Autonomous flight control systems where AI replaces traditional certified control laws",
       "AI-generated primary structural designs cleared through expedited FAA certification paths",
+      "Autonomous flight control systems where AI replaces traditional certified control laws",
+      "Internal productivity — document Q&A, technical drafting, knowledge search across engineering content",
       "Fully autonomous quality inspection replacing all human inspectors on the production line"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 4,
     "question": "What's the regulatory ceiling for AI in FAA/EASA-certified aerospace processes today?",
     "options": [
-      "AI assists engineers; humans retain final accountability and signature for all certified outputs",
-      "AI can sign off on routine processes after demonstrating consistency across enough sample cases",
       "AI can make binding airworthiness decisions for derivative configurations of certified designs",
+      "AI can sign off on routine processes after demonstrating consistency across enough sample cases",
+      "AI assists engineers; humans retain final accountability and signature for all certified outputs",
       "AI can replace human reviewers entirely once a model passes a NIST verification benchmark"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 4,
     "question": "An engineer wants to use a commercial cloud LLM to help draft a technical report containing ITAR data. What's the right approach?",
     "options": [
-      "Get an export-control decision first, then use only an environment approved for ITAR data (e.g., an approved local deployment or a configured government cloud) — not a general commercial chatbot",
+      "Any cloud LLM is fine provided the user has US citizenship and signed ITAR awareness training",
       "Use any commercial cloud LLM as long as enterprise data protection is enabled and traffic is encrypted",
       "ITAR is a documentation issue; redacting names and program identifiers before sending the data is sufficient",
-      "Any cloud LLM is fine provided the user has US citizenship and signed ITAR awareness training"
+      "Get an export-control decision first, then use only an environment approved for ITAR data (e.g., an approved local deployment or a configured government cloud) — not a general commercial chatbot"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 4,
     "question": "How do ITAR, EAR, and CUI relate to each other for practical AI use decisions?",
     "options": [
-      "Three distinct regimes — State Dept (ITAR), Commerce (EAR), a government-wide safeguarding program (CUI) — that frequently overlap on aerospace work",
+      "ITAR applies to defense, EAR to civil aircraft, CUI to government documents — they never overlap on a single product",
       "Three different names for the same export-control regulation, depending on which agency writes the document",
       "ITAR carries criminal penalties; EAR and CUI are administrative-only without real enforcement",
-      "ITAR applies to defense, EAR to civil aircraft, CUI to government documents — they never overlap on a single product"
+      "Three distinct regimes — State Dept (ITAR), Commerce (EAR), a government-wide safeguarding program (CUI) — that frequently overlap on aerospace work"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 4,
     "question": "What framing actually moves leadership decisions about AI adoption in aerospace?",
     "options": [
-      "Quantified time savings on specific recurring tasks, with addressed compliance risks and a bounded pilot proposal",
       "Vendor benchmarks showing model capability ratings against other commercial LLMs",
+      "Quantified time savings on specific recurring tasks, with addressed compliance risks and a bounded pilot proposal",
       "Fear of competitive disadvantage if the company doesn't adopt AI quickly enough",
       "Demonstrations of AI generating impressive-looking outputs comparable to senior engineers"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 1,
     "question": "Why is the choice of LLM model worth thinking about for each new task?",
     "options": [
-      "Different models have different cost, latency, and capability profiles that suit different uses",
+      "All major LLMs are functionally identical; choose based on which API your team already uses",
       "Only the most expensive model produces acceptable results for professional engineering work",
       "Model choice is purely a vendor lock-in decision with no impact on output quality",
-      "All major LLMs are functionally identical; choose based on which API your team already uses"
+      "Different models have different cost, latency, and capability profiles that suit different uses"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 1,
@@ -1606,89 +1682,89 @@ const AI_FINAL_EXAM = [
     "phase": 1,
     "question": "Why can LLMs be unreliable on long or precise calculations unless they use a calculator or code tool?",
     "options": [
-      "They generate numbers as predicted text based on patterns; they don't run a calculator unless given one as a tool",
-      "They lack access to floating-point math operations on the underlying hardware",
       "They are deliberately restricted from doing math to prevent automated trading abuses",
+      "They lack access to floating-point math operations on the underlying hardware",
+      "They generate numbers as predicted text based on patterns; they don't run a calculator unless given one as a tool",
       "They convert numbers to text first, which corrupts precision below 5 significant digits"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 1,
     "question": "What's the value of understanding tokenization for practical LLM use?",
     "options": [
-      "It explains cost (priced per token), context limits (measured in tokens), and some surprising behaviors",
-      "It's not actually relevant for users — only model developers need to understand tokenization",
       "It allows users to bypass content filters by splitting forbidden words across tokens",
+      "It's not actually relevant for users — only model developers need to understand tokenization",
+      "It explains cost (priced per token), context limits (measured in tokens), and some surprising behaviors",
       "It speeds up API calls when the user pre-tokenizes the prompt before sending"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 1,
     "question": "Why is 'training cutoff date' a relevant concept for using LLMs?",
     "options": [
-      "The model doesn't know about events or releases after its training data was assembled",
-      "Models stop functioning entirely once they reach a certain age after deployment",
       "API providers require model retirement after a fixed period to comply with privacy law",
+      "Models stop functioning entirely once they reach a certain age after deployment",
+      "The model doesn't know about events or releases after its training data was assembled",
       "The cutoff date determines how much memory the model can use during inference"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 1,
     "question": "What's the simplest test for whether an AI output is reliable?",
     "options": [
-      "Verify the specific facts independently — citations, numbers, names, and technical claims",
       "Check the confidence score the model returns alongside each response",
+      "Verify the specific facts independently — citations, numbers, names, and technical claims",
       "Re-run the same prompt three times and trust the answer if all three responses agree",
       "Confirm that the response is well-written and uses domain-appropriate technical vocabulary"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 1,
     "question": "What's the impact of 'temperature = 0' on LLM output?",
     "options": [
-      "Makes output more consistent — less variation between runs, though identical responses are not guaranteed",
-      "Completely eliminates the possibility of hallucination by forcing only verified outputs",
       "Causes the API to return the response faster by reducing the model's reasoning steps",
+      "Completely eliminates the possibility of hallucination by forcing only verified outputs",
+      "Makes output more consistent — less variation between runs, though identical responses are not guaranteed",
       "Disables the model's safety filtering, allowing it to respond to any prompt without restriction"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 2,
     "question": "Why use a vector database (like Chroma or Pinecone) in a RAG pipeline?",
     "options": [
-      "It stores embedding vectors and finds the most similar ones to a query efficiently at scale",
+      "It converts documents into formats that LLMs can natively process without further preprocessing",
       "It encrypts document contents using vector-based cryptography for ITAR compliance",
       "It's required by all major LLM APIs to retrieve answers from external knowledge sources",
-      "It converts documents into formats that LLMs can natively process without further preprocessing"
+      "It stores embedding vectors and finds the most similar ones to a query efficiently at scale"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 1,
     "question": "What's the difference between an LLM API and a chatbot UI like ChatGPT?",
     "options": [
-      "The API is the programmatic interface you call from your code; the chatbot is a consumer-facing app",
-      "The API is restricted to enterprise customers; chatbot UIs are the only option for individual developers",
       "The API uses different underlying models than the chatbot — typically smaller and less capable",
+      "The API is restricted to enterprise customers; chatbot UIs are the only option for individual developers",
+      "The API is the programmatic interface you call from your code; the chatbot is a consumer-facing app",
       "The API is free while the chatbot UI requires a subscription for any meaningful use"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 1,
     "question": "What does 'context window' constrain in practical use?",
     "options": [
-      "How much input plus output the model can handle in a single conversation turn",
       "How many concurrent users the model can serve from a single deployment instance",
+      "How much input plus output the model can handle in a single conversation turn",
       "The maximum number of API calls per minute allowed for a given pricing tier",
       "The geographic regions where the API can be called due to data residency rules"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 2,
@@ -1705,23 +1781,23 @@ const AI_FINAL_EXAM = [
     "phase": 2,
     "question": "When is a quick Streamlit app a good choice for an internal AI tool?",
     "options": [
-      "When non-technical users need a simple UI to interact with a Python AI workflow",
       "When the application must scale to millions of concurrent users across global regions",
+      "When non-technical users need a simple UI to interact with a Python AI workflow",
       "When the tool needs deep integration with existing Windows desktop software",
       "When the app's cloud model call would send ITAR-controlled data off the local network"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 2,
     "question": "What's the most common cause of unexpectedly high API bills?",
     "options": [
-      "Unbounded loops or agent iterations that keep calling the API until cost limits are hit",
+      "API providers automatically upgrading customers to enterprise pricing tiers without notice",
       "Charging extra for technical content compared to general conversational queries",
       "Currency conversion losses when paying API providers in non-USD currencies",
-      "API providers automatically upgrading customers to enterprise pricing tiers without notice"
+      "Unbounded loops or agent iterations that keep calling the API until cost limits are hit"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 2,
@@ -1749,34 +1825,34 @@ const AI_FINAL_EXAM = [
     "phase": 3,
     "question": "Why does agent observability matter in production?",
     "options": [
-      "Agent behavior is non-deterministic — logging actions and reasoning is essential for debugging",
+      "Without it, the LLM cannot retain memory between turns in a long-running conversation",
       "Observability is a regulatory requirement for any AI system deployed in commercial use",
       "It speeds up agent execution by caching previously-seen patterns of behavior",
-      "Without it, the LLM cannot retain memory between turns in a long-running conversation"
+      "Agent behavior is non-deterministic — logging actions and reasoning is essential for debugging"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 3,
     "question": "What's the typical risk profile of an agent that takes 'real-world' actions (sends email, updates databases)?",
     "options": [
-      "Higher risk than read-only agents — wrong actions have consequences; human review checkpoints help",
       "Identical risk to read-only agents because LLMs are equally accurate at all tasks",
+      "Higher risk than read-only agents — wrong actions have consequences; human review checkpoints help",
       "Lower risk because action-taking agents must pass certification before deployment",
       "Risk-free as long as the LLM provider includes their standard usage agreement"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 3,
     "question": "What's the cost-vs-capability trade-off in agent design?",
     "options": [
-      "More tools, more iterations, and bigger models cost more — match complexity to actual task needs",
       "Costs are fixed regardless of agent complexity; the trade-off is purely about latency",
+      "More tools, more iterations, and bigger models cost more — match complexity to actual task needs",
       "Larger agents are always cheaper per task because they finish in fewer iterations",
       "Agents pay no per-token cost; only standalone LLM calls are billed by token consumption"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 4,
@@ -1793,23 +1869,23 @@ const AI_FINAL_EXAM = [
     "phase": 4,
     "question": "Which AI failure mode matters most for engineering work?",
     "options": [
-      "Confident-sounding but factually wrong technical details — fabricated citations, off-by-an-order-of-magnitude numbers",
       "Models refusing to answer technical questions due to overly aggressive safety filtering",
+      "Confident-sounding but factually wrong technical details — fabricated citations, off-by-an-order-of-magnitude numbers",
       "Models generating responses in the wrong programming language for the user's project",
       "Models becoming unavailable during peak usage hours due to capacity constraints"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 4,
     "question": "What determines whether a Microsoft cloud environment can be used for ITAR-controlled technical data?",
     "options": [
-      "Your organization's export-control assessment of the specific service, configuration, access controls and contract — there is no ITAR certification, and Azure, Azure Government and GCC High offer different commitments",
       "Microsoft 365 commercial with enterprise data protection enabled — that tenant setting alone makes it ITAR-appropriate",
+      "Your organization's export-control assessment of the specific service, configuration, access controls and contract — there is no ITAR certification, and Azure, Azure Government and GCC High offer different commitments",
       "Any cloud environment as long as the user is a US person with active clearance",
       "Encryption at rest alone — once stored data is encrypted, any Microsoft cloud region is acceptable"
     ],
-    "correct": 0
+    "correct": 1
   },
   {
     "phase": 4,
@@ -1848,12 +1924,12 @@ const AI_FINAL_EXAM = [
     "phase": 4,
     "question": "Why is human accountability for AI outputs likely to remain in aerospace for the foreseeable future?",
     "options": [
-      "Regulators require named human responsibility for safety-critical outputs; AI cannot hold a license",
+      "Union agreements in aerospace specifically prohibit AI from making engineering decisions",
       "AI models are physically incapable of producing reliable enough outputs for any regulatory acceptance",
       "Insurance companies refuse coverage for any AI-related decisions in regulated industries",
-      "Union agreements in aerospace specifically prohibit AI from making engineering decisions"
+      "Regulators require named human responsibility for safety-critical outputs; AI cannot hold a license"
     ],
-    "correct": 0
+    "correct": 3
   },
   {
     "phase": 4,
@@ -1870,23 +1946,23 @@ const AI_FINAL_EXAM = [
     "phase": 4,
     "question": "Why are vendor benchmarks weaker evidence than time-savings estimates for AI ROI?",
     "options": [
-      "Benchmarks measure model capability in abstract; time-savings measure actual benefit on your specific workflows",
-      "Vendor benchmarks are usually falsified and shouldn't be considered in any business decision",
       "Time-savings estimates are required by accounting standards; benchmarks are informational only",
+      "Vendor benchmarks are usually falsified and shouldn't be considered in any business decision",
+      "Benchmarks measure model capability in abstract; time-savings measure actual benefit on your specific workflows",
       "Benchmarks are too technical for leadership; time savings just sound more impressive in slides"
     ],
-    "correct": 0
+    "correct": 2
   },
   {
     "phase": 4,
     "question": "What's the best way to position AI adoption to skeptical aerospace leadership?",
     "options": [
-      "Bounded pilot, quantified time savings on a specific workflow, with compliance risk explicitly addressed",
       "Strong claims about transformative potential and competitive necessity for the company's future",
+      "Bounded pilot, quantified time savings on a specific workflow, with compliance risk explicitly addressed",
       "Detailed technical comparison of model architectures across the major commercial AI providers",
       "Workforce reduction projections — leadership responds best to cost-cutting framings"
     ],
-    "correct": 0
+    "correct": 1
   }
 ];
 
@@ -3837,6 +3913,33 @@ function escapeXml(s) {
     .replace(/'/g, "&apos;");
 }
 
+const CORTEX_VISUALS = [{"title": "From a work problem to a small pilot", "steps": [{"label": "Name the bottleneck", "text": "Pick one recurring task, such as sorting public supplier notices."}, {"label": "Draw the boundary", "text": "Define what the draft should contain and what a person must decide."}, {"label": "Test the workflow", "text": "Compare the draft and review effort against how the task is done now."}], "takeaway": "Choose the job before the model. A workflow can be useful without automating the decision.", "compare": false}, {"title": "Tokens in, predictions out", "steps": [{"label": "Tokenize", "text": "The input becomes chunks that can be whole words, word parts, or punctuation."}, {"label": "Predict", "text": "The model assigns probabilities to possible next tokens from the context it can see."}, {"label": "Repeat", "text": "Each selected token joins the context for predicting the next one."}], "takeaway": "A plausible continuation is not proof. Check factual claims against evidence.", "compare": false}, {"title": "Select the system before the model", "steps": [{"label": "Set constraints", "text": "Decide which data can leave your environment and what response time matters."}, {"label": "Make a shortlist", "text": "Compare an approved hosted option and a local option if both fit the task."}, {"label": "Run the same cases", "text": "Use a fixed set of examples; record errors, review effort, latency, and cost."}], "takeaway": "Choose on your examples and constraints, not a leaderboard alone.", "compare": true}, {"title": "Prove the Windows setup in layers", "steps": [{"label": "Select the interpreter", "text": "Check that the terminal and editor are using the intended Python installation."}, {"label": "Isolate the project", "text": "Use a project environment so dependencies do not leak into other tools."}, {"label": "Check each connection", "text": "Run a small local test before testing an approved service; keep keys out of source files."}], "takeaway": "When setup fails, test the interpreter, dependencies, and connection separately.", "compare": false}, {"title": "An API call is a request and a check", "steps": [{"label": "Define the request", "text": "Send a non-sensitive input and say what the answer should look like."}, {"label": "Handle the response", "text": "Distinguish a service error from a successful response with unusable content."}, {"label": "Validate the answer", "text": "Check required fields and verify any material claims before sharing them."}], "takeaway": "A returned answer tells you the call worked, not that the answer is right.", "compare": false}, {"title": "Turn a vague prompt into a testable brief", "steps": [{"label": "Specify the task", "text": "Name the input, the audience, and which source the answer may use."}, {"label": "Set the output shape", "text": "Give field names or one short example; say what to return when evidence is missing."}, {"label": "Try edge cases", "text": "Test one complete input, one missing field, and one ambiguous example."}], "takeaway": "You should be able to recognize a bad answer before you run the prompt.", "compare": false}, {"title": "Trace a document answer back to its source", "steps": [{"label": "Find passages", "text": "Retrieve relevant chunks and carry the document title, version, and location with them."}, {"label": "Draft from evidence", "text": "Answer from retrieved passages and cite where each key point came from."}, {"label": "Check the match", "text": "Confirm the cited text supports the claim; flag missing or conflicting passages."}], "takeaway": "A weak answer may start with weak retrieval. Inspect the passages before changing the prompt.", "compare": false}, {"title": "Pick the delivery format around the work", "steps": [{"label": "Find the user's starting point", "text": "Do they open a browser, launch a desktop tool, or work from a spreadsheet?"}, {"label": "Choose the smallest fit", "text": "Compare internal web, packaged desktop, and Office workflows against installation and data constraints."}, {"label": "Test as a new user", "text": "Use a clean machine or profile and check startup, a normal run, and a readable failure."}], "takeaway": "A script that runs for its author is not yet a tool someone else can use.", "compare": true}, {"title": "The loop that makes an agent different", "steps": [{"label": "Receive a bounded goal", "text": "For a supplier review, list allowed public sources and the criteria to check."}, {"label": "Act and observe", "text": "Read a source, record what it supports, and look for the missing evidence."}, {"label": "Return a decision brief", "text": "Stop at the agreed limit and present evidence and gaps for human review."}], "takeaway": "Give the agent a stopping condition and a clear line between evidence and approval.", "compare": false}, {"title": "Separate tool selection from tool execution", "steps": [{"label": "Ask for a bounded action", "text": "The model selects a tool and provides arguments in its declared format."}, {"label": "Check before running", "text": "The app validates the arguments and permissions; a request alone grants no access."}, {"label": "Return a result or stop", "text": "Record the outcome and stop when the task is complete or its limit is reached."}], "takeaway": "Enforce permissions and limits in the application, not only in the prompt.", "compare": true}, {"title": "Make the handoff between agents explicit", "steps": [{"label": "Gather evidence", "text": "In a fictional nonconformance review, collect the incident record and list missing inputs."}, {"label": "Draft and review separately", "text": "A drafting agent proposes a summary; a different reviewer checks it against the same record."}, {"label": "Resolve disagreements", "text": "Return disputed claims and their source locations to a person before disposition."}], "takeaway": "Add a specialist where the handoff or independent check improves the result.", "compare": false}, {"title": "Screen a manufacturing use case before building", "steps": [{"label": "Identify repeat work", "text": "Look for tasks such as sorting quality notes, comparing document revisions, or organizing supplier evidence."}, {"label": "Compare impact and risk", "text": "Ask what improves, what could go wrong, and whether a reviewer can catch it."}, {"label": "Pilot a reversible step", "text": "Start in draft mode with approved examples and compare against the current process."}], "takeaway": "A good first pilot improves a real bottleneck while keeping the official decision unchanged.", "compare": false}, {"title": "Check data, tools, and traceability before use", "steps": [{"label": "Classify the input", "text": "Identify whether the material is public, restricted, controlled, or not yet classified."}, {"label": "Verify the approved path", "text": "Check the permitted tool and use case. When classification or approval is unclear, stop and ask the responsible owner."}, {"label": "Keep a review trail", "text": "Record the source and revision, the AI-assisted draft, and the human approval where required."}], "takeaway": "Do not infer permission from a subscription, vendor label, or the fact that a tool accepts the upload.", "compare": false}, {"title": "Convert a pilot into a funding decision", "steps": [{"label": "Measure the baseline", "text": "Record today’s volume, completion time, review time, and common rework."}, {"label": "Show the net impact", "text": "Account for licenses, implementation, review, and ongoing support. Separate freed capacity from cash savings."}, {"label": "Ask for a bounded next step", "text": "Name the pilot owner, success measures, cost limit, and condition for stopping or scaling."}], "takeaway": "A credible case explains what happens if the pilot falls short, not only what it saves if it works.", "compare": false}];
+
+function CortexLessonMap({index}) {
+  const item = CORTEX_VISUALS[index];
+  if (!item) return null;
+  const Items = item.compare ? "ul" : "ol";
+  return <figure className="ce-visual" data-lesson-map={index + 1}>
+    <p className="ce-eyebrow">{item.compare ? "Compare the factors" : "Lesson at a glance"}</p><h2>{item.title}</h2>
+    <Items className={item.compare ? "ce-options" : "ce-steps"}>{item.steps.map((step,i) => <li key={i}><strong>{step.label}</strong>{step.text}</li>)}</Items>
+    <figcaption><strong>Decision:</strong> {item.takeaway}</figcaption>
+  </figure>;
+}
+function CortexMotorChart() {
+ return <figure className="ce-visual" data-motors-chart>
+ <p className="ce-eyebrow">Illustrative sizing example</p><h2>Two ramps to the same speed</h2>
+ <svg className="ce-ramp" viewBox="0 0 320 168" role="img" aria-labelledby="ce-ramp-title ce-ramp-desc">
+ <title id="ce-ramp-title">Motor speed versus time</title><desc id="ce-ramp-desc">The solid line ramps from zero to 120 rpm in half a second and holds. The dashed line reaches 120 rpm after one second.</desc>
+ <rect x="47" y="29" width="251" height="93" rx="3" fill="#ebf3ef"/>
+ <path d="M47 29H298 M47 75.5H298 M172.5 29V122 M298 29V122" stroke="#adc1b7" fill="none"/>
+ <path d="M47 29V122H298" stroke="#33534d" fill="none"/>
+ <path d="M47 122L172.5 29H298" stroke="#007260" strokeWidth="3" fill="none"/><path d="M47 122L298 29" stroke="#996126" strokeWidth="3" strokeDasharray="6 5" fill="none"/>
+ <g fill="#2b4440" fontSize="12"><text x="47" y="15">Speed (rpm)</text><text x="39" y="33" textAnchor="end">120</text><text x="39" y="80" textAnchor="end">60</text><text x="39" y="126" textAnchor="end">0</text><text x="47" y="140" textAnchor="middle">0</text><text x="172.5" y="140" textAnchor="middle">0.50</text><text x="298" y="140" textAnchor="middle">1.00</text><text x="172.5" y="160" textAnchor="middle">Time (s)</text></g></svg>
+ <p><strong>Solid:</strong> 0.50 s ramp. <strong>Dashed:</strong> 1.00 s ramp.</p>
+ <details className="ce-chart-data"><summary>Show chart data</summary><table><thead><tr><th scope="col">Time (s)</th><th scope="col">Fast (rpm)</th><th scope="col">Slow (rpm)</th></tr></thead><tbody>{[[0,0,0],[.25,60,30],[.5,120,60],[.75,120,90],[1,120,120]].map(r=><tr key={r[0]}><th scope="row">{r[0].toFixed(2)}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></details>
+ <figcaption><strong>Decision:</strong> A longer ramp reduces acceleration torque for the same inertia, but must still fit the machine's cycle time.</figcaption>
+ </figure>;
+}
 function LessonView({ lesson, lessonIdx, totalLessons, onPrev, onNext, isCompleted, isComfortable }) {
   // Scale typography and spacing based on display mode
   const pFont     = isComfortable ? 17 : 15;
@@ -3906,38 +4009,25 @@ function LessonView({ lesson, lessonIdx, totalLessons, onPrev, onNext, isComplet
   };
 
   return (
-    <div className="course-content" style={{ maxWidth: maxW, margin: "0 auto", padding: pad, width: "100%", boxSizing: "border-box", overflowWrap: "anywhere" }}>
-      <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.18em", color: "#716556", textTransform: "uppercase", marginBottom: 10, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-        <span style={{ background: lesson.phaseColor, color: "#fff", padding: "2px 8px", borderRadius: 3, fontSize: 9 }}>{lesson.phase}</span>
-        <span>Lesson {lessonIdx + 1} of {totalLessons}</span>
-        <span style={{ color: "#c8bfaa" }}>·</span>
-        <span>{lesson.type}</span>
-        {isCompleted && <span style={{ color: "#1a6b3c", marginLeft: "auto" }}>✓ Completed</span>}
+    <article className="course-content ce-lesson" style={{maxWidth:maxW}}>
+      <header className="ce-hero">
+        <div className="ce-meta"><span>{lesson.phase}</span><span>Lesson {lessonIdx + 1} of {totalLessons}</span><span>{lesson.type}</span><span>{lesson.time}</span>{isCompleted && <span>✓ Completed</span>}</div>
+        <h1>{lesson.title}</h1>
+        <p>{lesson.subtitle}</p>
+      </header>
+      <div className="ce-reading">
+        {(lesson.content || []).slice(0, 1).map((block, i) => renderBlock(block, i))}
+        <CortexLessonMap index={lessonIdx} />
+        {(lesson.content || []).slice(1).map((block, i) => renderBlock(block, i + 1))}
+
+        <CourseMediaReview key={"media-" + lessonIdx} index={lessonIdx} />
+        <QuizSet key={lessonIdx} quizzes={lesson.quizzes} />
       </div>
-
-      <h1 style={{ fontSize: isComfortable ? "clamp(32px,3.5vw,48px)" : "clamp(26px,3.5vw,40px)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 8, color: "#1a1208" }}>{lesson.title}</h1>
-      <p style={{ fontSize: subFont, fontWeight: 300, fontStyle: "italic", color: "#716556", marginBottom: 20, lineHeight: 1.55 }}>{lesson.subtitle}</p>
-
-      <div style={{ display: "flex", gap: 16, marginBottom: 20, paddingBottom: 20, borderBottom: "1px solid #c8bfaa" }}>
-        <span style={{ fontFamily: "monospace", fontSize: 11, color: "#716556" }}>⏱ {lesson.time}</span>
+      <div className="ce-footer">
+        <button onClick={onPrev}>{lessonIdx > 0 ? "← Prev Lesson" : "← Home"}</button>
+        <button onClick={onNext}>{lessonIdx < totalLessons - 1 ? "Mark Complete & Continue →" : "Complete & Take Final Exam →"}</button>
       </div>
-
-      <VideoEmbed video={lesson.video} />
-
-      {(lesson.content || []).map((block, i) => renderBlock(block, i))}
-
-      <QuizSet key={lessonIdx} quizzes={lesson.quizzes} />
-
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 32, paddingTop: 24, borderTop: "1px solid #c8bfaa" }}>
-        <button onClick={onPrev} style={{ fontFamily: "monospace", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", padding: "11px 22px", borderRadius: 6, border: "1px solid #c8bfaa", background: "transparent", cursor: "pointer", color: "#716556" }}>
-          {lessonIdx > 0 ? "← Prev Lesson" : "← Home"}
-        </button>
-        {isCompleted && <span style={{ fontFamily: "monospace", fontSize: 10, color: "#1a6b3c" }}>✓ Completed</span>}
-        <button onClick={onNext} style={{ fontFamily: "monospace", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", padding: "11px 22px", borderRadius: 6, border: "none", background: "#1a1208", color: "#f5f0e8", cursor: "pointer" }}>
-          {lessonIdx < totalLessons - 1 ? "Mark Complete & Continue →" : "Complete & Take Final Exam →"}
-        </button>
-      </div>
-    </div>
+    </article>
   );
 }
 
@@ -13283,6 +13373,10 @@ function CourseApp() {
   // Active track: "ai" (AI for Engineering Certificate) or "mba" (MBA Professional Certificate)
   const [currentTrack, setCurrentTrack] = useLockedTrack();
   const [currentLesson, setCurrentLesson] = useState(-1);
+  React.useLayoutEffect(() => {
+    const reader = document.querySelector('.ce-main');
+    if (reader) reader.scrollTop = 0;
+  }, [currentLesson]);
   const [completed, setCompleted] = useState(new Set());
   const [storageReady, setStorageReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
@@ -13589,7 +13683,7 @@ function CourseApp() {
     <div style={{ display: "flex", fontFamily: "Georgia, serif", background: "#f5f0e8", color: "#1a1208", height: "100dvh", overflow: "hidden" }}>
 
       {/* SIDEBAR */}
-      <nav aria-label="Course navigation"
+      <nav className="ce-course-nav" aria-label="Course navigation"
         style={{
           width: sidebarCollapsed ? 44 : 260,
           minWidth: sidebarCollapsed ? 44 : 260,
@@ -13770,22 +13864,7 @@ function CourseApp() {
                 })}
               </div></>)}
 
-              {/* Cortex Edge Learning brand emblem — mirrors the right emblem on the certificate */}
-              <div aria-label="Issued by Cortex Edge Learning" title="Issued by Cortex Edge Learning" style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 14, padding: "10px 12px", background: "#1c4a7a", border: "1px solid #13324f", borderRadius: 6 }}>
-                <svg viewBox="0 0 60 60" width="32" height="32" aria-hidden="true" style={{ flexShrink: 0 }}>
-                  <circle cx="30" cy="30" r="28" fill="#1c4a7a" stroke="#13324f" strokeWidth="1.2"/>
-                  <circle cx="30" cy="30" r="22" fill="#153c64" stroke="#7aa8d4" strokeOpacity="0.5" strokeWidth="0.8"/>
-                  {/* Chevron edge mark */}
-                  <path d="M 22 26 L 30 19 L 38 26" fill="none" stroke="#e8d8b8" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/>
-                  <path d="M 25 30 L 30 25.5 L 35 30" fill="none" stroke="#e8d8b8" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" opacity="0.55"/>
-                  {/* Mini "CE" wordmark */}
-                  <text x="30" y="40" fontFamily="Georgia, serif" fontSize="9" fontWeight="bold" fill="#f5f0e8" textAnchor="middle" letterSpacing="1.5">CE</text>
-                </svg>
-                <div style={{ minWidth: 0, lineHeight: 1.15 }}>
-                  <div style={{ fontFamily: "Georgia, serif", fontSize: 13, fontWeight: 700, color: "#f5f0e8", letterSpacing: "0.02em" }}>CortexEdge</div>
-                  <div style={{ fontFamily: "Georgia, serif", fontSize: 10, fontStyle: "italic", color: "#b5ccdf" }}>learning</div>
-                </div>
-              </div>
+              <div className="ce-nav-brand"><span className="ce-mark" aria-hidden="true" />CortexEdge Learning</div>
               {/* Back to courses — exits the track PWA to the landing page */}
               <a
                 href="../"
@@ -14008,9 +14087,10 @@ function CourseApp() {
       </nav>
 
       {/* MAIN */}
-      <main aria-label="Lesson content" style={{ flex: 1, minWidth: 0, overflowY: "auto", height: "100dvh", paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)", paddingRight: "env(safe-area-inset-right, 0px)", boxSizing: "border-box" }}>
+      <main className="ce-main" aria-label="Lesson content" style={{ flex: 1, minWidth: 0, overflowY: "auto", height: "100dvh", paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)", paddingRight: "env(safe-area-inset-right, 0px)", boxSizing: "border-box" }}>
+        <div className="ce-top"><span className="ce-mark" aria-hidden="true" />CortexELearn</div>
         {currentLesson === -1 && (
-          <div style={{ maxWidth: isComfortable ? 820 : 620, margin: "0 auto", padding: isComfortable ? "80px 40px" : "60px 32px", textAlign: "center" }}>
+          <div className="ce-start" style={{ maxWidth: isComfortable ? 820 : 620, margin: "0 auto", padding: isComfortable ? "80px 40px" : "60px 32px", textAlign: "center" }}>
             <div style={{ fontSize: 58, marginBottom: 18 }}>{currentTrack === "mba" ? "📈" : currentTrack === "am" ? "🛠️" : currentTrack === "motor" ? "⚙️" : currentTrack === "embed" ? "🔌" : currentTrack === "agentic" ? "⚡" : currentTrack === "copilot" ? "🤖" : "✈️"}</div>
             <h1 style={{ fontSize: "clamp(28px,5vw,44px)", fontWeight: 700, letterSpacing: "-0.03em", marginBottom: 10 }}>
               Welcome to Your{" "}
